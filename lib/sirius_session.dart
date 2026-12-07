@@ -7,7 +7,7 @@ import 'xsim_session.dart';
 import 'sirius_c.dart';
 
 class SiriusSession implements BoardSimulationSession {
-  static const version = '0.1.0';
+  static const version = '0.2.0';
 
   SiriusSession({
     required this.msysRoot,
@@ -34,6 +34,24 @@ class SiriusSession implements BoardSimulationSession {
   bool captureVga = false;
   ({int bit, int hz, int duty})? generator;
 
+  static Future<bool> availableMsys2(String root) =>
+      File('$root/ucrt64/bin/gcc.exe').exists();
+
+  static Future<String?> discoverMsys2() async {
+    for (final root in [
+      Platform.environment['ARCLAB_MSYS2_ROOT'],
+      'C:/msys64',
+      'D:/msys64',
+      if (Platform.environment['USERPROFILE'] case final home?)
+        '$home/Documents/Codex/msys64',
+    ]) {
+      if (root != null && root.isNotEmpty && await availableMsys2(root)) {
+        return root;
+      }
+    }
+    return null;
+  }
+
   static Future<String?> discoverYosys() async {
     for (final root in [
       Platform.environment['ARCLAB_OSS_CAD_ROOT'],
@@ -51,6 +69,9 @@ class SiriusSession implements BoardSimulationSession {
   @override
   Future<XsimState> start() async {
     if (_closed || directory != null) throw StateError('Sesión ya utilizada.');
+    if (!await availableMsys2(msysRoot)) {
+      throw StateError('Sirius requiere una raíz MSYS2 con GCC UCRT64.');
+    }
     final root = await sessionRoot.create(recursive: true);
     final work = directory = await root.createTemp('arclab_sirius_');
     final sources = <String>[];

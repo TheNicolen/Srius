@@ -2,10 +2,9 @@ import 'dart:io';
 
 import 'package:sirius_engine/basys3_project.dart';
 import 'package:sirius_engine/sirius_session.dart';
-import 'package:sirius_engine/verilator_session.dart';
 
 Future<void> main() async {
-  final msys = await VerilatorSession.discover();
+  final msys = await SiriusSession.discoverMsys2();
   final yosys = await SiriusSession.discoverYosys();
   if (msys == null || yosys == null) {
     throw StateError('Se requieren MSYS2 y OSS CAD Suite con Slang.');

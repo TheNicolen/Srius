@@ -10,9 +10,10 @@ Future<void> main(List<String> args) async {
     throw ArgumentError('Uso: dart tool/sirius_benchmark.dart proyecto.xpr');
   }
   final project = await Basys3Project.load(args.single);
-  final msys = await VerilatorSession.discover();
+  final msys = await SiriusSession.discoverMsys2();
+  final verilatorMsys = await VerilatorSession.discover();
   final yosys = await SiriusSession.discoverYosys();
-  if (msys == null || yosys == null) {
+  if (msys == null || verilatorMsys == null || yosys == null) {
     throw StateError(
       'Se requieren MSYS2 con Verilator y GCC, y Yosys con Slang.',
     );
@@ -21,7 +22,7 @@ Future<void> main(List<String> args) async {
   final root = await Directory.systemTemp.createTemp('arclab_benchmark_');
   final sessions = <String, BoardSimulationSession>{
     'Verilator': VerilatorSession(
-      msysRoot: msys,
+      msysRoot: verilatorMsys,
       project: project,
       sessionRoot: root,
       bridgeSource: await File(

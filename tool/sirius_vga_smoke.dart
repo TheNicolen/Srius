@@ -3,11 +3,10 @@ import 'dart:io';
 
 import 'package:sirius_engine/basys3_project.dart';
 import 'package:sirius_engine/sirius_session.dart';
-import 'package:sirius_engine/verilator_session.dart';
 
 Future<void> main(List<String> args) async {
   final project = await Basys3Project.load(args.single);
-  final msys = await VerilatorSession.discover();
+  final msys = await SiriusSession.discoverMsys2();
   final yosys = await SiriusSession.discoverYosys();
   if (msys == null || yosys == null) throw StateError('Falta GCC o Yosys.');
   final session = SiriusSession(

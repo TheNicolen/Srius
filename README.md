@@ -8,6 +8,8 @@ Sirve para probar circuitos combinacionales, contadores y máquinas de estado, o
 
 <br clear="right">
 
+La versión **0.2.0** detecta MSYS2 mediante GCC UCRT64. Verilator solo se usa en el benchmark comparativo opcional.
+
 ## Arquitectura
 
 ```mermaid
@@ -43,7 +45,7 @@ cargo test --locked
 cargo test --release --locked
 ```
 
-Para el backend C en Windows, instala Dart, OSS CAD Suite con Yosys y Slang, y MSYS2 UCRT64 con GCC. Las herramientas de prueba reutilizan la detección de Verilator y también buscan Verilator y G++ en MSYS2.
+Para el backend C en Windows, instala Dart, OSS CAD Suite con Yosys y Slang, y MSYS2 UCRT64 con GCC. Sirius busca `ucrt64/bin/gcc.exe` bajo `ARCLAB_MSYS2_ROOT` y en las rutas habituales de MSYS2. Las pruebas de flancos y VGA usan la misma detección.
 
 ```powershell
 $env:ARCLAB_OSS_CAD_ROOT = 'C:/oss-cad-suite'
@@ -55,7 +57,7 @@ dart run tool/sirius_vga_smoke.dart examples/basys3_vga_square/VGA_Cuadrado.xpr
 
 El [ejemplo VGA](examples/basys3_vga_square) trae el XPR, RTL, XDC y un Tcl para recrear el proyecto en Vivado. En ArcLab, selecciona **Sirius**, abre **Monitor VGA** y usa los pulsadores de dirección para mover un cuadrado. BTNC lo centra. Puedes leer y simular este XPR con Sirius sin instalar Vivado.
 
-Para comparar Sirius con Verilator en LAB4, pasa la ruta al XPR de ese proyecto:
+Para comparar Sirius con Verilator en LAB4, instala también Verilator y G++ UCRT64 y pasa la ruta al XPR de ese proyecto:
 
 ```powershell
 dart run tool/sirius_benchmark.dart "C:/ruta/al/LAB4_Basys3.xpr"
