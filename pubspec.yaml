@@ -1,0 +1,8 @@
+name: sirius_engine
+description: Simulador digital Sirius y su generador C.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.12.2
+dependencies:
+  xml: ^7.0.1

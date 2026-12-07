@@ -1,0 +1,11 @@
+/target/
+/.dart_tool/
+/build/
+.Xil/
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.jou
+*.log
