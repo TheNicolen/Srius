@@ -2,7 +2,7 @@
 
 <img src="assets/sirius.png" alt="Sirius, perro blanco y negro con una pelota de tenis" width="220" align="right">
 
-**Sirius** es un motor de simulación digital para Artix 7 que forma parte de ArcLab Studio. Lleva el nombre del perro que aparece en esta portada y en la animación de carga de ArcLab.
+**Sirius** es un motor de simulación digital para Artix 7 que forma parte de ArcLab Studio.
 
 Sirve para probar circuitos combinacionales, contadores y máquinas de estado, observar LEDs y displays de siete segmentos, y experimentar con VGA, PMOD, pulsos digitales y un DAC virtual ideal.
 
